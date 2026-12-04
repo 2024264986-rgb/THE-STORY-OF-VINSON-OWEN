@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Story of Vinson Owen — Portfolio 2026</title>
+
+  <!-- Google Fonts: Anton (Display), Oswald (Condensed Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DEEP MIDNIGHT NAVY, CYAN SPOTLIGHT & CRIMSON PORTFOLIO THEME
+       Inspired by Editorial Creative Portfolio Mockup • Notepad Compatible
+       ========================================================================== */
+    :root {
+      --bg-base: #050a10;
+      --bg-panel: #08131f;
+      --bg-card: rgba(11, 24, 38, 0.72);
+      --bg-card-solid: #0b1826;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-cyan: rgba(56, 189, 248, 0.38);
+
+      --cyan-glow: rgba(28, 126, 186, 0.32);
+      --cyan-accent: #38bdf8;
+      --ice-pill: #dbeafe;
+      --crimson: #a11d33;
+      --crimson-bright: #c8233c;
+
+      --text-white: #f8fafc;
+      --text-silver: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --font-display: 'Anton', 'Oswald', Impact, sans-serif;
+      --font-cond: 'Oswald', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(22, 95, 145, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 88% 45%, rgba(20, 88, 138, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 20% 82%, rgba(22, 95, 145, 0.22) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--cyan-accent);
+      color: #050a10;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #04080d; }
+    ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cyan-accent); }
+
+    /* Top Scroll Progress */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--cyan-accent));
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1160px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 96px 0;
+      position: relative;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-cond);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+      margin-bottom: 8px;
+    }
+    .section-kicker::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--text-white);
+      display: inline-block;
+    }
+    .section-title-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      line-height: 1.05;
+    }
+    .section-year-thin {
+      font-family: var(--font-cond);
+      font-weight: 300;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      color: var(--text-silver);
+      letter-spacing: 0.06em;
+    }
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Dark Studio Panel Card */
+    .studio-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      transition: var(--transition);
+    }
+    .studio-card:hover {
+      border-color: var(--border-cyan);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 22px rgba(28, 126, 186, 0.15);
+      transform: translateY(-3px);
+    }
+
+    /* Buttons */
+    .btn-ice {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      font-family: var(--font-cond);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #050a10;
+      background: var(--ice-pill);
+      border: 1px solid var(--ice-pill);
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-ice:hover {
+      background: #ffffff;
+      box-shadow: 0 0 22px rgba(219, 234, 254, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-crimson {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      font-family: var(--font-cond);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--crimson);
+      border: 1px solid var(--crimson-bright);
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-crimson:hover {
+      background: var(--crimson-bright);
+      box-shadow: 0 0 22px rgba(200, 35, 60, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      font-family: var(--font-cond);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-ghost:hover {
+      border-color: var(--cyan-accent);
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       1. COVER INTRO SCREEN (SCREEN 1 OF REFERENCE MOCKUP)
+       ========================================================================== */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      background-color: #050a10;
+      background-image:
+        radial-gradient(circle at 80% 35%, rgba(22, 95, 145, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(16, 68, 108, 0.25) 0%, transparent 50%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 0 42px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #introOverlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-topbar {
+      width: 90%;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .intro-brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      color: var(--text-white);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+    .intro-live-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text-silver);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .intro-center-stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: clamp(24px, 5vw, 64px);
+      padding-right: 6%;
+    }
+    /* Iconic Crimson Half-Pill Portrait Cutout from Reference Screen 1 */
+    .intro-crimson-pill {
+      background: linear-gradient(135deg, #881326 0%, #b31d36 100%);
+      border-radius: 0 999px 999px 0;
+      padding: 20px 24px 20px clamp(24px, 8vw, 130px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(179, 29, 54, 0.3);
+      flex-shrink: 0;
+      opacity: 0;
+      animation: slideInLeft 0.8s ease 0.15s forwards;
+    }
+    .intro-avatar-cutout {
+      width: clamp(160px, 22vw, 250px);
+      height: clamp(160px, 22vw, 250px);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.14) 0%, rgba(105, 14, 30, 0.85) 78%);
+    }
+    .intro-avatar-cutout img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .intro-headline-wrap {
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .intro-mega-row {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .intro-mega-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7.5vw, 6.2rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-white);
+    }
+    .intro-mega-year {
+      font-family: var(--font-cond);
+      font-weight: 300;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      color: var(--text-silver);
+      letter-spacing: 0.06em;
+    }
+    .intro-role-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-family: var(--font-cond);
+      font-size: 1rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+    }
+    .intro-role-line::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #ffffff;
+      display: inline-block;
+    }
+
+    /* Game-Menu Style Bottom Action Links (START / JOURNEY / CONTACT) */
+    .intro-menu-nav {
+      width: 90%;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .intro-start-btn {
+      font-family: var(--font-cond);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #050a10;
+      background: var(--ice-pill);
+      border: none;
+      padding: 11px 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(219, 234, 254, 0.35);
+      transition: var(--transition);
+    }
+    .intro-start-btn:hover {
+      background: #ffffff;
+      transform: scale(1.05);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.55);
+    }
+    .intro-sub-links {
+      display: flex;
+      gap: 24px;
+      margin-top: 4px;
+    }
+    .intro-sub-link {
+      background: transparent;
+      border: none;
+      font-family: var(--font-cond);
+      font-size: 0.88rem;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .intro-sub-link:hover {
+      color: var(--text-white);
+    }
+    .intro-music-note {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       CENTERED PILL NAVBAR & LIVE DATE / TIME
+       ========================================================================== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      z-index: 1000;
+      background: rgba(5, 10, 16, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      align-items: center;
+    }
+    .nav-inner {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
+    .brand-logo-box {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 2px 9px;
+      border-radius: 6px;
+      color: #ffffff;
+    }
+    .brand-label {
+      font-family: var(--font-cond);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+    }
+
+    /* Pill Nav Links matching Reference Screens 2-4 */
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-link {
+      font-family: var(--font-cond);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+      text-decoration: none;
+      padding: 5px 14px;
+      border-radius: 999px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .nav-link.active {
+      background: var(--ice-pill);
+      color: #050a10;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(219, 234, 254, 0.35);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    /* Live Date & Time JS Widget */
+    .live-datetime-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      background: rgba(11, 24, 38, 0.85);
+      border: 1px solid var(--border-cyan);
+      padding: 4px 12px;
+      border-radius: 10px;
+      line-height: 1.25;
+    }
+    .live-time-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-accent);
+      letter-spacing: 0.06em;
+    }
+    .live-date-val {
+      font-family: var(--font-cond);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #mobileDrawer {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: rgba(5, 10, 16, 0.98);
+      border-bottom: 1px solid var(--border-cyan);
+      padding: 16px 24px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 999;
+      backdrop-filter: blur(18px);
+    }
+    #mobileDrawer.active { display: flex; }
+    .mobile-link {
+      font-family: var(--font-cond);
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+      text-decoration: none;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .mobile-link:hover { color: var(--cyan-accent); }
+
+    /* ==========================================================================
+       2. HERO + ABOUT + QUICK SKILLS EDITORIAL SPREAD (SCREEN 2 OF REFERENCE)
+       ========================================================================== */
+    .hero-section {
+      padding-top: 120px;
+      padding-bottom: 84px;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-spread {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    /* Left Column: Spotlight Portrait */
+    .hero-portrait-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-hello {
+      font-family: var(--font-cond);
+      font-size: 0.92rem;
+      letter-spacing: 0.25em;
+      color: var(--cyan-accent);
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+    .hero-name-display {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.8vw, 3rem);
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
+      align-self: flex-start;
+    }
+    .hero-spotlight-box {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 18px;
+      padding: 12px;
+      background: radial-gradient(circle at 50% 45%, rgba(34, 130, 196, 0.38) 0%, rgba(8, 19, 31, 0.9) 70%);
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(28, 126, 186, 0.2);
+    }
+    .hero-photo-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.6;
+      background: transparent;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .hero-spotlight-box:hover .hero-photo {
+      transform: scale(1.03);
+    }
+
+    /* Right Column: Headline, Intro & Biodata */
+    .hero-tagline-pill {
+      display: inline-block;
+      font-family: var(--font-cond);
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--crimson);
+      padding: 4px 14px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .hero-main-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .hero-main-heading span {
+      color: var(--cyan-accent);
+    }
+    .hero-intro-text {
+      font-size: 1rem;
+      color: var(--text-silver);
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+
+    /* Biodata Specification Table */
+    .bio-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      padding: 18px 20px;
+      background: rgba(11, 24, 38, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 26px;
+    }
+    .bio-full { grid-column: span 2; }
+    .bio-label {
+      display: block;
+      font-family: var(--font-cond);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+    }
+    .bio-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-cond);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: auto;
+    }
+    .scroll-hint:hover { color: var(--cyan-accent); }
+
+    /* ==========================================================================
+       3. ABOUT ME & CORE PROFILE (INSPIRED BY SCREEN 2 RIGHT SIDE)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      aspect-ratio: 4 / 4.8;
+    }
+    .about-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .about-crimson-corner {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      background: var(--crimson);
+      color: #ffffff;
+      padding: 8px 22px 8px 18px;
+      border-radius: 0 999px 999px 0;
+      font-family: var(--font-cond);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .about-narrative p {
+      font-size: 0.98rem;
+      color: var(--text-silver);
+      margin-bottom: 16px;
+    }
+    .about-narrative strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .trait-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .trait-pill {
+      font-family: var(--font-cond);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-cyan);
+      color: var(--ice-pill);
+      transition: var(--transition);
+    }
+    .trait-pill:hover {
+      background: var(--ice-pill);
+      color: #050a10;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. LIFE JOURNEY (COLLAGE SHOWCASE INSPIRED BY SCREEN 3: RECAP PROJECT)
+       2 Chapters Only: Sekolah Menengah Journey & UiTM Journey
+       ========================================================================== */
+    .journey-progress-wrap {
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .journey-progress-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .journey-progress-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--cyan-accent));
+      transition: width 0.45s ease;
+    }
+
+    .journey-tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      max-width: 860px;
+      margin: 0 auto 36px;
+    }
+    .chapter-nav-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .chapter-nav-card:hover {
+      border-color: var(--border-cyan);
+      transform: translateY(-3px);
+    }
+    .chapter-nav-card.active {
+      border-color: var(--cyan-accent);
+      background: linear-gradient(160deg, rgba(28, 126, 186, 0.22) 0%, rgba(11, 24, 38, 0.92) 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(56, 189, 248, 0.2);
+    }
+    .chapter-nav-cover-wrap {
+      position: relative;
+      height: 165px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #04080d;
+    }
+    .chapter-nav-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.5s ease;
+    }
+    .chapter-nav-card:hover .chapter-nav-cover { transform: scale(1.06); }
+    .chapter-nav-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--font-cond);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(5, 10, 16, 0.85);
+      color: var(--ice-pill);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .chapter-nav-num {
+      font-family: var(--font-cond);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--cyan-accent);
+      text-transform: uppercase;
+      display: block;
+    }
+    .chapter-nav-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin: 2px 0 4px;
+    }
+    .chapter-nav-inst {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .chapter-nav-counts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chapter-nav-pill {
+      font-family: var(--font-cond);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-silver);
+    }
+    .chapter-nav-card.active .chapter-nav-pill {
+      background: var(--ice-pill);
+      color: #050a10;
+      font-weight: 600;
+    }
+
+    /* Expanded Panel */
+    .chapter-expanded-panel {
+      background: radial-gradient(circle at 15% 10%, rgba(28, 126, 186, 0.16) 0%, rgba(8, 19, 31, 0.92) 60%);
+      border: 1px solid var(--border-cyan);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .chapter-expanded-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .chapter-header-main h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      text-transform: uppercase;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      margin: 4px 0;
+    }
+    .chapter-header-inst {
+      display: block;
+      font-family: var(--font-cond);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+    }
+    .chapter-header-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .chapter-media-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: var(--font-cond);
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      color: var(--ice-pill);
+    }
+
+    .chapter-story-box {
+      background: rgba(5, 10, 16, 0.55);
+      border-left: 3px solid var(--crimson-bright);
+      padding: 20px 24px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 32px;
+    }
+    .chapter-story-text {
+      font-size: 0.96rem;
+      color: var(--text-silver);
+      margin-bottom: 12px;
+      line-height: 1.75;
+    }
+    .chapter-story-quote {
+      font-style: italic;
+      color: var(--cyan-accent);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .chapter-achieve-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chapter-achieve-pill {
+      font-family: var(--font-cond);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--ice-pill);
+    }
+
+    .chapter-media-subheading {
+      font-family: var(--font-cond);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chapter-media-subheading::before {
+      content: '';
+      width: 14px;
+      height: 3px;
+      background: var(--crimson-bright);
+    }
+
+    /* Bento Collage Photo Grid (Inspired by Screen 3 Recap Collage) */
+    .chapter-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .chapter-photo-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.3;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      background: #04080d;
+      transition: var(--transition);
+    }
+    .chapter-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.5s ease;
+    }
+    .chapter-photo-card:hover {
+      border-color: var(--cyan-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+    }
+    .chapter-photo-card:hover img { transform: scale(1.06); }
+    .chapter-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(5, 10, 16, 0.92) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+    .chapter-photo-caption {
+      font-size: 0.78rem;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 6px;
+    }
+    .chapter-photo-zoom {
+      font-family: var(--font-cond);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--border-cyan);
+      color: var(--ice-pill);
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Video Grid */
+    .chapter-videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .chapter-video-card {
+      background: rgba(5, 10, 16, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .chapter-video-card:hover {
+      border-color: var(--cyan-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+    .chapter-video-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      overflow: hidden;
+    }
+    .chapter-video-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+    .chapter-video-card:hover .chapter-video-preview {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+    .video-play-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(5, 10, 16, 0.78);
+      border: 2px solid var(--ice-pill);
+      color: var(--ice-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      padding-left: 2px;
+      transition: var(--transition);
+    }
+    .chapter-video-card:hover .video-play-circle {
+      background: var(--crimson-bright);
+      border-color: var(--crimson-bright);
+      color: #ffffff;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .video-tag-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(5, 10, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--ice-pill);
+      font-family: var(--font-cond);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .chapter-video-info { padding: 14px 16px; }
+    .chapter-video-title {
+      font-family: var(--font-cond);
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .chapter-video-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .chapter-footer-nav {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       5. PERSONALITY & BEYOND THE CLASSROOM (CIRCULAR GLOW BADGES LIKE SCREEN 2)
+       ========================================================================== */
+    .personality-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .personality-card {
+      padding: 24px 16px;
+      text-align: center;
+    }
+    /* Glowing Blue Circular Icon Badge (Matches Photoshop/Lightroom/CapCut circles in Screen 2) */
+    .circle-badge-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: radial-gradient(circle at 35% 30%, #1d6fa5 0%, #091d32 75%);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 6px 20px rgba(28, 126, 186, 0.35);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .studio-card:hover .circle-badge-icon {
+      transform: scale(1.08);
+      border-color: var(--ice-pill);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+    }
+    .circle-badge-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .circle-badge-icon.filled svg {
+      stroke: none;
+      fill: currentColor;
+    }
+
+    .personality-card h3 {
+      font-family: var(--font-cond);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .personality-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .strength-weakness-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .dual-card {
+      padding: 28px;
+      border-left: 3px solid var(--crimson-bright);
+    }
+    .dual-tag {
+      font-family: var(--font-cond);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .dual-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .dual-quote {
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-silver);
+    }
+
+    /* Hobbies Grid */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+    .hobby-card {
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .hobby-tag {
+      font-family: var(--font-cond);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .hobby-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .hobby-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .favorites-box {
+      padding: 28px;
+    }
+    .favorites-header {
+      font-family: var(--font-cond);
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ice-pill);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .fav-item {
+      background: rgba(5, 10, 16, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .fav-icon { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+    .fav-label {
+      display: block;
+      font-family: var(--font-cond);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+      margin-bottom: 2px;
+    }
+    .fav-value { font-size: 0.96rem; font-weight: 600; color: #ffffff; }
+
+    /* ==========================================================================
+       6. SKILLS, LANGUAGES (WITH PERCENTAGE BARS LIKE SCREEN 2) & ACHIEVEMENTS
+       ========================================================================== */
+    .skills-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .cond-subheading {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+    .skills-icons-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .skill-orb-card {
+      padding: 18px 10px;
+      text-align: center;
+    }
+    .skill-orb-card h4 {
+      font-family: var(--font-cond);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    /* Language List (Styled like INDONESIA 99% / JAWA 100% / ENGLISH 85% in Screen 2) */
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lang-row {
+      background: rgba(11, 24, 38, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .lang-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .lang-name {
+      font-family: var(--font-cond);
+      font-size: 0.94rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .lang-level-text {
+      font-family: var(--font-cond);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: var(--cyan-accent);
+    }
+    .lang-bar-bg {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lang-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--cyan-accent));
+      border-radius: 999px;
+    }
+
+    /* Achievements & Leadership Timeline List */
+    .achieve-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .achieve-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+    }
+    .achieve-dot-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1d6fa5 0%, #091d32 80%);
+      border: 1px solid var(--border-cyan);
+      color: var(--ice-pill);
+      font-family: var(--font-cond);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .achieve-info h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .achieve-info span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. FUTURE VISION & PERSONAL QUOTE
+       ========================================================================== */
+    .future-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      text-transform: uppercase;
+      text-align: center;
+      color: #ffffff;
+      max-width: 820px;
+      margin: 0 auto 38px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .future-headline span { color: var(--cyan-accent); }
+
+    .future-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+    .pillar-card { padding: 28px 22px; }
+    .pillar-icon { font-size: 1.9rem; margin-bottom: 12px; }
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .pillar-text {
+      font-size: 0.9rem;
+      color: var(--text-silver);
+      line-height: 1.65;
+    }
+
+    .goals-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+    .goal-pill {
+      font-family: var(--font-cond);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(11, 24, 38, 0.75);
+      border: 1px solid var(--border-cyan);
+      color: var(--ice-pill);
+    }
+
+    .personal-quote-box {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 32px;
+      background: radial-gradient(circle at center, rgba(28, 126, 186, 0.14) 0%, rgba(11, 24, 38, 0.7) 100%);
+      border: 1px solid var(--border-cyan);
+      border-left: 4px solid var(--crimson-bright);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .personal-quote-text {
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .personal-quote-author {
+      font-family: var(--font-cond);
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+    }
+
+    /* ==========================================================================
+       8. CONTACT ME & THANK YOU 2026 FINALE (INSPIRED BY SCREEN 4 OF MOCKUP!)
+       ========================================================================== */
+    .contact-finale-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 46px;
+    }
+    .contact-circle-stage {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .contact-portrait-ring {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(219, 234, 254, 0.35);
+      box-shadow: 0 0 40px rgba(28, 126, 186, 0.3);
+      flex-shrink: 0;
+      background: #0b1826;
+    }
+    .contact-portrait-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .contact-vertical-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-width: 230px;
+    }
+    .contact-vertical-label {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .contact-row-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-white);
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+    .contact-row-link:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--cyan-accent);
+      transform: translateX(4px);
+    }
+    /* Iconic White Circular Icons from Screen 4 of Mockup */
+    .contact-white-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #050a10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-white-circle svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+    .contact-handle-info small {
+      display: block;
+      font-family: var(--font-cond);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+    }
+    .contact-handle-info strong {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .thankyou-block {
+      text-align: right;
+    }
+    .thankyou-big {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 4.8rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.9);
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+    .thankyou-sub {
+      font-size: 0.95rem;
+      color: var(--text-silver);
+      margin-bottom: 20px;
+    }
+    .thankyou-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Mini Chapter Archive Strip (like 2023/2024 cards at bottom of Screen 4) */
+    .finale-archive-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .finale-mini-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .finale-mini-thumb {
+      width: 84px;
+      height: 54px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .finale-mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .finale-mini-meta small {
+      font-family: var(--font-cond);
+      color: var(--cyan-accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+    .finale-mini-meta h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 92px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* ==========================================================================
+       9. FLOATING MUSIC PLAYER, BACK TO TOP, TOAST, LIGHTBOX & VIDEO MODAL
+       ========================================================================== */
+    #musicPlayerWidget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1200;
+      background: rgba(8, 19, 31, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-cyan);
+      border-radius: 999px;
+      padding: 8px 16px 8px 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(28, 126, 186, 0.25);
+      transition: var(--transition);
+    }
+    #musicPlayerWidget.minimized .player-track-info,
+    #musicPlayerWidget.minimized .sound-equalizer,
+    #musicPlayerWidget.minimized .volume-wrap,
+    #musicPlayerWidget.minimized .player-progress-mini {
+      display: none;
+    }
+    #musicPlayerWidget.minimized { padding: 6px; gap: 6px; }
+    .player-play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ice-pill);
+      border: none;
+      color: #050a10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .player-play-btn:hover { background: #ffffff; transform: scale(1.06); }
+    .player-track-info { display: flex; flex-direction: column; min-width: 92px; }
+    .player-track-title {
+      font-family: var(--font-cond);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .player-track-sub { font-size: 0.68rem; color: var(--cyan-accent); }
+    .player-progress-mini {
+      width: 54px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .player-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--cyan-accent);
+    }
+
+    .sound-equalizer { display: flex; align-items: flex-end; gap: 2.5px; height: 16px; }
+    .eq-bar { width: 3px; background: var(--cyan-accent); border-radius: 2px; height: 4px; }
+    .sound-equalizer.playing .eq-bar:nth-child(1) { animation: soundWave 0.7s infinite ease-in-out alternate; }
+    .sound-equalizer.playing .eq-bar:nth-child(2) { animation: soundWave 0.5s infinite ease-in-out alternate 0.2s; }
+    .sound-equalizer.playing .eq-bar:nth-child(3) { animation: soundWave 0.85s infinite ease-in-out alternate 0.1s; }
+    .sound-equalizer.playing .eq-bar:nth-child(4) { animation: soundWave 0.6s infinite ease-in-out alternate 0.3s; }
+
+    .volume-wrap { display: flex; align-items: center; gap: 6px; }
+    .vol-icon-btn,
+    .player-collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-silver);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 4px;
+    }
+    .vol-icon-btn:hover,
+    .player-collapse-btn:hover { color: #ffffff; }
+    .vol-slider { width: 52px; height: 3px; accent-color: var(--cyan-accent); cursor: pointer; }
+
+    /* Back to Top */
+    #backToTopBtn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(8, 19, 31, 0.9);
+      border: 1px solid var(--border-cyan);
+      color: var(--ice-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      z-index: 1100;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: var(--transition);
+    }
+    #backToTopBtn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    #backToTopBtn:hover { background: var(--ice-pill); color: #050a10; }
+
+    /* Toast */
+    #greetingToast {
+      position: fixed;
+      top: 86px;
+      right: 20px;
+      background: rgba(8, 19, 31, 0.96);
+      border: 1px solid var(--border-cyan);
+      border-left: 4px solid var(--crimson-bright);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 9990;
+      max-width: 340px;
+      transform: translateX(130%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #greetingToast.show { transform: translateX(0); }
+    .toast-text { font-size: 0.85rem; color: var(--text-silver); line-height: 1.4; }
+    .toast-text strong { color: #ffffff; }
+    .toast-close { background: transparent; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; }
+
+    /* Lightbox & Video Modal */
+    #lightboxModal,
+    #videoModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 12, 0.94);
+      backdrop-filter: blur(14px);
+      z-index: 15000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #lightboxModal.active,
+    #videoModal.active { display: flex; }
+    .lightbox-body {
+      position: relative;
+      max-width: 880px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-img-render {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+    .lightbox-caption-title { margin-top: 14px; font-size: 0.98rem; color: var(--ice-pill); text-align: center; }
+    .lightbox-btn-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .lightbox-btn-prev,
+    .lightbox-btn-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(11, 24, 38, 0.85);
+      border: 1px solid var(--border-cyan);
+      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .lightbox-btn-prev { left: -56px; }
+    .lightbox-btn-next { right: -56px; }
+
+    .video-modal-container {
+      width: 100%;
+      max-width: 880px;
+      background: #08131f;
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+    .video-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: #050a10;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .video-modal-title {
+      font-family: var(--font-cond);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ice-pill);
+    }
+    .video-modal-close { background: transparent; border: none; color: #cbd5e1; font-size: 1.35rem; cursor: pointer; }
+    .video-modal-close:hover { color: #ffffff; }
+    .video-modal-player-wrap { aspect-ratio: 16 / 9; background: #000000; }
+    .video-modal-player { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes soundWave {
+      0% { height: 4px; }
+      100% { height: 15px; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-spread,
+      .about-grid,
+      .skills-spread,
+      .contact-finale-grid,
+      .future-pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+      .personality-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .chapter-photos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hobbies-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .skills-icons-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .thankyou-block { text-align: left; }
+      .thankyou-actions { justify-content: flex-start; }
+      .nav-menu { display: none; }
+      .menu-toggle-btn { display: flex; }
+      .lightbox-btn-prev { left: 10px; }
+      .lightbox-btn-next { right: 10px; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 68px 0; }
+      .intro-center-stage {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-right: 20px;
+      }
+      .intro-crimson-pill { padding: 14px 18px 14px 28px; }
+      .intro-headline-wrap { padding-left: 24px; }
+      .journey-tabs-nav,
+      .personality-grid,
+      .hobbies-grid,
+      .strength-weakness-grid,
+      .favorites-grid,
+      .bio-spec-grid,
+      .finale-archive-strip {
+        grid-template-columns: 1fr;
+      }
+      .bio-full { grid-column: span 1; }
+      .chapter-expanded-panel { padding: 22px 16px; }
+      .contact-circle-stage { flex-direction: column; align-items: flex-start; }
+      #musicPlayerWidget { bottom: 14px; right: 14px; }
+      .vol-slider,
+      .player-progress-mini { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scrollProgress"></div>
+
+  <!-- =========================================================================
+       1. COVER INTRO SCREEN (ADAPTED FROM REFERENCE SCREEN 1)
+       ========================================================================== -->
+  <div id="introOverlay">
+    <div class="intro-topbar">
+      <div class="intro-brand-mark">VO</div>
+      <div class="intro-live-badge" id="introDateTime">Loading time...</div>
+    </div>
+
+    <div class="intro-center-stage">
+      <div class="intro-crimson-pill">
+        <div class="intro-avatar-cutout">
+          <img src="images/profile-cutout.png" alt="Vinson Owen" onerror="this.onerror=null; this.src='images/profile.jpg';">
+        </div>
+      </div>
+
+      <div class="intro-headline-wrap">
+        <div class="intro-mega-row">
+          <h1 class="intro-mega-title">VINSON OWEN</h1>
+          <span class="intro-mega-year">2026</span>
+        </div>
+        <div class="intro-role-line">Every Life Has A Story • This Is Mine</div>
+      </div>
+    </div>
+
+    <div class="intro-menu-nav">
+      <button class="intro-start-btn" id="enterBtn" onclick="enterSite()">START</button>
+      <div class="intro-sub-links">
+        <button class="intro-sub-link" onclick="enterSite('#journey')">LIFE JOURNEY</button>
+        <button class="intro-sub-link" onclick="enterSite('#skills')">SKILLS</button>
+        <button class="intro-sub-link" onclick="enterSite('#contact')">CONTACT ME</button>
+      </div>
+      <span class="intro-music-note">Press START to enter &amp; play background music</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       NAVIGATION BAR & LIVE DATE / TIME (JAVASCRIPT PRESERVED)
+       ========================================================================= -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-logo-box">VO</div>
+        <span class="brand-label">Vinson Owen</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#hero" class="nav-link active">Profile</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#personality" class="nav-link">Personality</a></li>
+        <li><a href="#interests" class="nav-link">Interests</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#future" class="nav-link">Future</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="live-datetime-pill" title="Live Local Date & Time">
+          <span class="live-time-val" id="liveClock">00:00:00</span>
+          <span class="live-date-val" id="liveDate">03 DEC 2026</span>
+        </div>
+        <button class="menu-toggle-btn" id="menuToggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer">
+    <a href="#hero" class="mobile-link" onclick="toggleMobileMenu()">Profile</a>
+    <a href="#about" class="mobile-link" onclick="toggleMobileMenu()">About</a>
+    <a href="#journey" class="mobile-link" onclick="toggleMobileMenu()">Journey</a>
+    <a href="#personality" class="mobile-link" onclick="toggleMobileMenu()">Personality</a>
+    <a href="#interests" class="mobile-link" onclick="toggleMobileMenu()">Interests</a>
+    <a href="#skills" class="mobile-link" onclick="toggleMobileMenu()">Skills</a>
+    <a href="#future" class="mobile-link" onclick="toggleMobileMenu()">Future</a>
+    <a href="#contact" class="mobile-link" onclick="toggleMobileMenu()">Contact</a>
+  </div>
+
+  <!-- =========================================================================
+       2. HERO SECTION – MEET VINSON (ADAPTED FROM REFERENCE SCREEN 2)
+       ========================================================================= -->
+  <section id="hero" class="hero-section">
+    <div class="container">
+      <div class="hero-spread">
+
+        <!-- Left: Portrait Spotlight -->
+        <div class="hero-portrait-col reveal">
+          <span class="hero-hello">Hello, I Am</span>
+          <div class="hero-name-display">Vinson Owen</div>
+          <div class="hero-spotlight-box">
+            <div class="hero-photo-wrap">
+              <img src="images/profile-cutout.png" alt="Vinson Owen Anak Francis" class="hero-photo" onerror="this.onerror=null; this.src='images/profile.jpg';">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Intro & Biodata -->
+        <div class="reveal">
+          <span class="hero-tagline-pill">Kota Sentosa, Kuching • UiTM Student</span>
+          <h2 class="hero-main-heading">
+            More Than Just A Name, <span>It's A Story.</span>
+          </h2>
+          <p class="hero-intro-text">
+            Every person has a story. Mine is a journey filled with experiences, challenges, dreams and endless possibilities. Welcome to my world.
+          </p>
+
+          <div class="bio-spec-grid">
+            <div>
+              <span class="bio-label">Full Name</span>
+              <span class="bio-val">Vinson Owen Anak Francis</span>
+            </div>
+            <div>
+              <span class="bio-label">Nickname</span>
+              <span class="bio-val">Son</span>
+            </div>
+            <div>
+              <span class="bio-label">Age</span>
+              <span class="bio-val">20 Years Old</span>
+            </div>
+            <div>
+              <span class="bio-label">Date of Birth</span>
+              <span class="bio-val">30 May 2006</span>
+            </div>
+            <div class="bio-full">
+              <span class="bio-label">Birthplace</span>
+              <span class="bio-val">Hospital Tengku Ampuan Afzan, Kuantan, Pahang</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#about" class="btn-ice">Explore My Story</a>
+            <a href="#journey" class="btn-crimson">Watch Life Journey</a>
+            <a href="#about" class="scroll-hint">Scroll ↓</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. ABOUT ME – WHO AM I?
+       ========================================================================= -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Profile</div>
+        <div class="section-title-row">
+          <h2 class="section-title">About Me</h2>
+          <span class="section-year-thin">2006–2026</span>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-photo-card reveal">
+          <img src="images/education.jpg" alt="Vinson at UiTM Kota Samarahan" onerror="this.onerror=null; this.src='images/profile.jpg';">
+          <div class="about-crimson-corner">20 Years Old • Kuching</div>
+        </div>
+
+        <div class="about-narrative reveal">
+          <p>
+            My name is <strong>Vinson Owen Anak Francis</strong>, but most people know me as <strong>Son</strong>. I am currently 20 years old and living in <strong>Kota Sentosa, Kuching, Sarawak</strong>.
+          </p>
+          <p>
+            I am pursuing a <strong>Diploma in Information Management</strong> at <strong>Universiti Teknologi MARA (UiTM), Kota Samarahan</strong>.
+          </p>
+          <p>
+            I have a strong interest in Information Technology and enjoy exploring new things. Outside academics, I actively participate in sports, especially <strong>badminton</strong> and <strong>frisbee</strong>. <strong>Jogging</strong> is also part of my routine because I enjoy challenging myself and improving my stamina.
+          </p>
+          <p>
+            I consider myself responsible, caring, organised and independent. I always believe that there is something new to learn and another challenge worth taking.
+          </p>
+
+          <div class="trait-pills-row">
+            <span class="trait-pill">RESPONSIBLE</span>
+            <span class="trait-pill">INDEPENDENT</span>
+            <span class="trait-pill">ORGANIZED</span>
+            <span class="trait-pill">ADVENTUROUS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. LIFE JOURNEY – INTERACTIVE COLLAGE (SEKOLAH MENENGAH & UITM ONLY)
+       ========================================================================= -->
+  <section id="journey">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Education &amp; Memories</div>
+        <div class="section-title-row">
+          <h2 class="section-title">Life Journey</h2>
+          <span class="section-year-thin">2019–2026</span>
+        </div>
+        <p class="section-subtitle">Every chapter made me who I am today. Select a chapter to view photos and video memories.</p>
+      </div>
+
+      <div class="journey-progress-wrap reveal">
+        <div class="journey-progress-track">
+          <div class="journey-progress-fill" id="journeyProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- 2 Chapter Cards (Sekolah Menengah & UiTM) -->
+      <div class="journey-tabs-nav reveal" id="journeyTabsNav"></div>
+
+      <!-- Expanded Chapter Collage & Video Showcase -->
+      <div class="chapter-expanded-panel reveal" id="chapterExpandedPanel"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. PERSONALITY
+       ========================================================================= -->
+  <section id="personality">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Character</div>
+        <div class="section-title-row">
+          <h2 class="section-title">Personality</h2>
+        </div>
+      </div>
+
+      <div class="personality-grid reveal">
+        <div class="personality-card studio-card">
+          <div class="circle-badge-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Responsible</h3>
+          <p>Taking ownership of every duty entrusted to me in studies and daily life.</p>
+        </div>
+
+        <div class="personality-card studio-card">
+          <div class="circle-badge-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Caring</h3>
+          <p>Valuing family, friends, and the people around me with genuine support.</p>
+        </div>
+
+        <div class="personality-card studio-card">
+          <div class="circle-badge-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+          </div>
+          <h3>Independent</h3>
+          <p>Self-driven, resilient, and confident navigating challenges autonomously.</p>
+        </div>
+
+        <div class="personality-card studio-card">
+          <div class="circle-badge-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Organised</h3>
+          <p>Keeping tasks, goals, and schedules structured and clean.</p>
+        </div>
+
+        <div class="personality-card studio-card">
+          <div class="circle-badge-icon">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Adventurous</h3>
+          <p>Always willing to try new things and step out of my comfort zone.</p>
+        </div>
+      </div>
+
+      <div class="strength-weakness-grid reveal">
+        <div class="dual-card studio-card">
+          <span class="dual-tag">Strength</span>
+          <h3 class="dual-title">My Strength</h3>
+          <p class="dual-quote">“Independent and, of course, handsome. That's enough for now.”</p>
+        </div>
+
+        <div class="dual-card studio-card">
+          <span class="dual-tag">Weakness</span>
+          <h3 class="dual-title">My Weakness</h3>
+          <p class="dual-quote">“Still searching. Haven't discovered one yet. Maybe someday.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. BEYOND THE CLASSROOM – HOBBIES & FAVOURITES
+       ========================================================================= -->
+  <section id="interests">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Hobbies &amp; Lifestyle</div>
+        <div class="section-title-row">
+          <h2 class="section-title">Beyond The Classroom</h2>
+        </div>
+      </div>
+
+      <div class="hobbies-grid reveal">
+        <div class="hobby-card studio-card">
+          <div class="circle-badge-icon filled">
+            <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg>
+          </div>
+          <span class="hobby-tag">Fitness</span>
+          <h3 class="hobby-title">Jogging</h3>
+          <p class="hobby-desc">Weekly stamina training and clearing my head around Kota Sentosa.</p>
+        </div>
+
+        <div class="hobby-card studio-card">
+          <div class="circle-badge-icon filled">
+            <svg viewBox="0 0 24 24"><path d="M12 2C9.24 2 7 4.24 7 7c0 2.21 1.44 4.08 3.44 4.73L6 16.17V20h3.83l4.44-4.44C14.92 16.56 16.79 18 19 18c2.76 0 5-2.24 5-5s-2.24-5-5-5c-.77 0-1.5.17-2.16.48L14.73 6.44C15.38 4.44 14.21 2 12 2zm0 2c1.66 0 3 1.34 3 3 0 .73-.26 1.4-.7 1.93L10.07 4.7C10.6 4.26 11.27 4 12 4zm-4.59 13.59L11.59 13.41 10.59 12.41 6.41 16.59v1h1.18z"/></svg>
+          </div>
+          <span class="hobby-tag">Sport</span>
+          <h3 class="hobby-title">Badminton</h3>
+          <p class="hobby-desc">Fast-paced rallies, quick reflexes, and competitive court sessions.</p>
+        </div>
+
+        <div class="hobby-card studio-card">
+          <div class="circle-badge-icon filled">
+            <svg viewBox="0 0 24 24"><path d="M12 4C6.48 4 2 6.69 2 10s4.48 6 10 6 10-2.69 10-6-4.48-6-10-6zm0 2c4.41 0 8 1.79 8 4s-3.59 4-8 4-8-1.79-8-4 3.59-4 8-4zm-9 9.38C4.54 16.94 8.01 18 12 18s7.46-1.06 9-2.62V17c0 3.31-4.48 6-10 6S2 20.31 2 17v-1.62z"/></svg>
+          </div>
+          <span class="hobby-tag">Team Sport</span>
+          <h3 class="hobby-title">Frisbee</h3>
+          <p class="hobby-desc">Field sprints, teamwork, and energetic outdoor matches with friends.</p>
+        </div>
+
+        <div class="hobby-card studio-card">
+          <div class="circle-badge-icon filled">
+            <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <span class="hobby-tag">Recreation</span>
+          <h3 class="hobby-title">Gaming</h3>
+          <p class="hobby-desc">Mobile gaming strategy and unwinding with the squad after classes.</p>
+        </div>
+
+        <div class="hobby-card studio-card">
+          <div class="circle-badge-icon filled">
+            <svg viewBox="0 0 24 24"><path d="M12 2c-3.31 0-6 2.69-6 6 0 1.34.45 2.57 1.21 3.56C5.9 12.37 5 13.82 5 15.5c0 1.93 1.57 3.5 3.5 3.5h7c1.93 0 3.5-1.57 3.5-3.5 0-1.68-.9-3.13-2.21-3.94.76-.99 1.21-2.22 1.21-3.56 0-3.31-2.69-6-6-6zm-5 18v2h10v-2H7z"/></svg>
+          </div>
+          <span class="hobby-tag">Craft</span>
+          <h3 class="hobby-title">Cooking</h3>
+          <p class="hobby-desc">Trying recipes and preparing hearty meals to share with family.</p>
+        </div>
+
+        <div class="hobby-card studio-card">
+          <div class="circle-badge-icon filled">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm2.19-12.19L8.5 11.5l1.69 5.69 5.69-1.69-1.69-5.69zM12 13.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <span class="hobby-tag">Discovery</span>
+          <h3 class="hobby-title">Exploring</h3>
+          <p class="hobby-desc">Discovering new places around Sarawak and embracing new experiences.</p>
+        </div>
+      </div>
+
+      <div class="favorites-box studio-card reveal">
+        <h3 class="favorites-header">Personal Favourites</h3>
+        <div class="favorites-grid">
+          <div class="fav-item">
+            <span class="fav-icon">🍛</span>
+            <span class="fav-label">Favourite Food</span>
+            <div class="fav-value">Nasi Lemak</div>
+          </div>
+          <div class="fav-item">
+            <span class="fav-icon">🍋</span>
+            <span class="fav-label">Favourite Drink</span>
+            <div class="fav-value">Iced Lemon Tea</div>
+          </div>
+          <div class="fav-item">
+            <span class="fav-icon">⚫</span>
+            <span class="fav-label">Favourite Colour</span>
+            <div class="fav-value">Black</div>
+          </div>
+          <div class="fav-item">
+            <span class="fav-icon">🎧</span>
+            <span class="fav-label">Favourite Music</span>
+            <div class="fav-value">Hip Hop &amp; K-Pop</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. SKILLS, LANGUAGES & ACHIEVEMENTS (ADAPTED FROM SCREEN 2)
+       ========================================================================= -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Capabilities</div>
+        <div class="section-title-row">
+          <h2 class="section-title">Skills &amp; Leadership</h2>
+        </div>
+      </div>
+
+      <div class="skills-spread">
+        <div class="reveal">
+          <h3 class="cond-subheading">Practical Skills</h3>
+          <div class="skills-icons-row">
+            <div class="skill-orb-card studio-card">
+              <div class="circle-badge-icon" style="width:48px;height:48px;font-size:1.3rem;">🍳</div>
+              <h4>Cooking</h4>
+            </div>
+            <div class="skill-orb-card studio-card">
+              <div class="circle-badge-icon" style="width:48px;height:48px;font-size:1.3rem;">🍽️</div>
+              <h4>Eating</h4>
+            </div>
+            <div class="skill-orb-card studio-card">
+              <div class="circle-badge-icon" style="width:48px;height:48px;font-size:1.3rem;">🔨</div>
+              <h4>Carpentry</h4>
+            </div>
+            <div class="skill-orb-card studio-card">
+              <div class="circle-badge-icon" style="width:48px;height:48px;font-size:1.3rem;">🎮</div>
+              <h4>Gaming</h4>
+            </div>
+          </div>
+
+          <h3 class="cond-subheading">Language (Communication)</h3>
+          <div class="lang-list">
+            <div class="lang-row">
+              <div class="lang-top">
+                <span class="lang-name">Bahasa Melayu</span>
+                <span class="lang-level-text">Intermediate • 85%</span>
+              </div>
+              <div class="lang-bar-bg"><div class="lang-bar-fill" style="width:85%"></div></div>
+            </div>
+            <div class="lang-row">
+              <div class="lang-top">
+                <span class="lang-name">English</span>
+                <span class="lang-level-text">Intermediate • 80%</span>
+              </div>
+              <div class="lang-bar-bg"><div class="lang-bar-fill" style="width:80%"></div></div>
+            </div>
+            <div class="lang-row">
+              <div class="lang-top">
+                <span class="lang-name">Bahasa Iban</span>
+                <span class="lang-level-text">Intermediate • 80%</span>
+              </div>
+              <div class="lang-bar-bg"><div class="lang-bar-fill" style="width:80%"></div></div>
+            </div>
+            <div class="lang-row">
+              <div class="lang-top">
+                <span class="lang-name">Bahasa Bidayuh</span>
+                <span class="lang-level-text">Beginner • 45%</span>
+              </div>
+              <div class="lang-bar-bg"><div class="lang-bar-fill" style="width:45%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="cond-subheading">Achievements &amp; Experience</h3>
+          <ul class="achieve-list">
+            <li class="achieve-card studio-card">
+              <div class="achieve-dot-num">01</div>
+              <div class="achieve-info">
+                <h4>Reading Enthusiast Award</h4>
+                <span>Primary School Academic Recognition</span>
+              </div>
+            </li>
+            <li class="achieve-card studio-card">
+              <div class="achieve-dot-num">02</div>
+              <div class="achieve-info">
+                <h4>Assistant Class Monitor</h4>
+                <span>Primary School Leadership</span>
+              </div>
+            </li>
+            <li class="achieve-card studio-card">
+              <div class="achieve-dot-num">03</div>
+              <div class="achieve-info">
+                <h4>Class Monitor</h4>
+                <span>SMK Muara Tuang Student Leadership</span>
+              </div>
+            </li>
+            <li class="achieve-card studio-card">
+              <div class="achieve-dot-num">04</div>
+              <div class="achieve-info">
+                <h4>Peer Support Member (PRS)</h4>
+                <span>Student Peer Guidance</span>
+              </div>
+            </li>
+            <li class="achieve-card studio-card">
+              <div class="achieve-dot-num">05</div>
+              <div class="achieve-info">
+                <h4>School Prefect</h4>
+                <span>Secondary School Discipline Board</span>
+              </div>
+            </li>
+            <li class="achieve-card studio-card">
+              <div class="achieve-dot-num">06</div>
+              <div class="achieve-info">
+                <h4>INFORMS Member</h4>
+                <span>UiTM Information Management Association</span>
+              </div>
+            </li>
+            <li class="achieve-card studio-card">
+              <div class="achieve-dot-num">07</div>
+              <div class="achieve-info">
+                <h4>Logistics Committee Member</h4>
+                <span>Diploma Studies Event Operations</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. THE FUTURE I ENVISION & PERSONAL QUOTE
+       ========================================================================= -->
+  <section id="future">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Vision</div>
+        <div class="section-title-row">
+          <h2 class="section-title">The Future I Envision</h2>
+        </div>
+      </div>
+
+      <h3 class="future-headline reveal">
+        “The future is not something I wait for. <span>It is something I build.”</span>
+      </h3>
+
+      <div class="future-pillars-grid reveal">
+        <div class="pillar-card studio-card">
+          <div class="pillar-icon">🚒</div>
+          <h4 class="pillar-title">Career Aspiration</h4>
+          <p class="pillar-text">
+            To become a firefighter (<strong>Bomba</strong>) and a useful person to society.
+          </p>
+        </div>
+
+        <div class="pillar-card studio-card">
+          <div class="pillar-icon">🏅</div>
+          <h4 class="pillar-title">Biggest Dream</h4>
+          <p class="pillar-text">
+            “One of my greatest dreams is to repay everything my parents have sacrificed for me. Their love, support and guidance have shaped the person I am today.”
+          </p>
+        </div>
+
+        <div class="pillar-card studio-card">
+          <div class="pillar-icon">🙏</div>
+          <h4 class="pillar-title">Motivation</h4>
+          <p class="pillar-text">
+            “I believe in God because putting my trust in Him gives me strength to turn difficulties into opportunities. My parents are also my biggest motivation. Without them beside me, I would not know where my direction in life should be.”
+          </p>
+        </div>
+      </div>
+
+      <div class="goals-row reveal">
+        <span class="goal-pill">Explore Every Opportunity</span>
+        <span class="goal-pill">Become A Better Person</span>
+        <span class="goal-pill">Build A Successful Career</span>
+        <span class="goal-pill">Make My Parents Proud</span>
+      </div>
+
+      <div class="personal-quote-box reveal">
+        <p class="personal-quote-text">
+          “I may not have everything figured out today, but I believe every step I take is bringing me closer to the person I want to become.”
+        </p>
+        <span class="personal-quote-author">— Vinson Owen</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       9. CONTACT ME & THANK YOU 2026 FINALE (ADAPTED FROM REFERENCE SCREEN 4)
+       ========================================================================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-finale-grid reveal">
+
+        <!-- Left: Circular Portrait + White Circle Contact Stack (Screen 4) -->
+        <div class="contact-circle-stage">
+          <div class="contact-portrait-ring">
+            <img src="images/profile.jpg" alt="Vinson Owen" onerror="this.onerror=null; this.src='profile.jpg';">
+          </div>
+
+          <div class="contact-vertical-stack">
+            <div class="contact-vertical-label">Contact Me</div>
+
+            <a href="https://wa.me/qr/ATD3UHLYIR3EG1" target="_blank" rel="noopener" class="contact-row-link">
+              <div class="contact-white-circle">
+                <svg viewBox="0 0 24 24"><path d="M20.5 3.5A12 12 0 0 0 3.3 18.8L2 22l3.3-.9A12 12 0 1 0 20.5 3.5zm-8.5 18a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4a10 10 0 1 1 8.2 4.5zm5.5-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.8.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+              </div>
+              <div class="contact-handle-info">
+                <small>WhatsApp</small>
+                <strong>Chat on WhatsApp ↗</strong>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/son_tzy01?exln=dTZrOW9sZ3FtdnA=" target="_blank" rel="noopener" class="contact-row-link">
+              <div class="contact-white-circle">
+                <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              </div>
+              <div class="contact-handle-info">
+                <small>Instagram</small>
+                <strong>@son_tzy01 ↗</strong>
+              </div>
+            </a>
+
+            <a href="https://www.tiktok.com/@vin_owen1" target="_blank" rel="noopener" class="contact-row-link">
+              <div class="contact-white-circle">
+                <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+              </div>
+              <div class="contact-handle-info">
+                <small>TikTok</small>
+                <strong>@vin_owen1 ↗</strong>
+              </div>
+            </a>
+
+            <a href="mailto:vinsonowen0145@gmail.com" class="contact-row-link">
+              <div class="contact-white-circle">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div class="contact-handle-info">
+                <small>Direct Email</small>
+                <strong>vinsonowen0145@gmail.com</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: THANK YOU 2026 Display Block -->
+        <div class="thankyou-block">
+          <div class="thankyou-big">THANK YOU<br>2026</div>
+          <p class="thankyou-sub">
+            Vinson Owen Anak Francis • Kota Sentosa, Kuching, Sarawak.<br>
+            Always open to new friendships, collaborations, and opportunities.
+          </p>
+          <div class="thankyou-actions">
+            <a href="https://wa.me/qr/ATD3UHLYIR3EG1" target="_blank" rel="noopener" class="btn-ice">Chat on WhatsApp</a>
+            <a href="mailto:vinsonowen0145@gmail.com?subject=Hello%20Vinson&body=Hi%20Vinson,%20I%20visited%20your%20website..." class="btn-crimson">Send Email</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Quick Jump Chapter Strip (matches 2023/2024 mini cards at bottom of Screen 4) -->
+      <div class="finale-archive-strip reveal">
+        <a href="#journey" onclick="selectChapter(0, true)" class="finale-mini-card studio-card">
+          <div class="finale-mini-thumb">
+            <img src="images/sekolah menengah journey/cover.jpg" alt="Sekolah Menengah" onerror="this.onerror=null; this.src='images/profile.jpg';">
+          </div>
+          <div class="finale-mini-meta">
+            <small>2019 – 2023</small>
+            <h4>Secondary School Journey</h4>
+          </div>
+        </a>
+
+        <a href="#journey" onclick="selectChapter(1, true)" class="finale-mini-card studio-card">
+          <div class="finale-mini-thumb">
+            <img src="images/uitm journey/cover.jpg" alt="UiTM Journey" onerror="this.onerror=null; this.src='images/profile.jpg';">
+          </div>
+          <div class="finale-mini-meta">
+            <small>2024 – Present</small>
+            <h4>UiTM Journey</h4>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 The Story of Vinson Owen. All Rights Reserved.</p>
+      <p style="margin-top: 6px; color: var(--cyan-accent); font-family: var(--font-cond); letter-spacing: 0.1em; text-transform: uppercase;">This Website Developed for Requirement IMD318</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       10. FLOATING MUSIC PLAYER, BACK TO TOP, TOAST, LIGHTBOX & VIDEO MODAL
+       ========================================================================= -->
+  <div id="musicPlayerWidget">
+    <button class="player-play-btn" id="musicPlayToggle" aria-label="Play or Pause Music">
+      <span id="musicBtnIcon">▶</span>
+    </button>
+    <div class="player-track-info">
+      <span class="player-track-title">Background Music</span>
+      <span class="player-track-sub">Vinson Owen</span>
+    </div>
+
+    <div class="sound-equalizer" id="soundEq">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+
+    <div class="player-progress-mini">
+      <div class="player-progress-fill" id="musicProgressBar"></div>
+    </div>
+
+    <div class="volume-wrap">
+      <button class="vol-icon-btn" id="muteToggleBtn" aria-label="Mute or Unmute">🔊</button>
+      <input type="range" class="vol-slider" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
+    </div>
+
+    <button class="player-collapse-btn" id="musicCollapseBtn" title="Minimize / Expand player" aria-label="Toggle Music Player Size">▾</button>
+
+    <audio id="bgMusicAudio" loop preload="auto">
+      <source src="music/background.aac" type="audio/aac">
+      <source src="background.aac" type="audio/aac">
+      <source src="music/background.mp3" type="audio/mpeg">
+      <source src="background.mp3" type="audio/mpeg">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <button id="backToTopBtn" aria-label="Back to Top" onclick="scrollToTop()">↑</button>
+
+  <div id="greetingToast">
+    <div class="toast-text">
+      <strong>Hey, welcome to my world!</strong><br>
+      Thanks for being here.
+    </div>
+    <button class="toast-close" onclick="closeToast()" aria-label="Close message">✕</button>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-body" onclick="event.stopPropagation()">
+      <button class="lightbox-btn-close" onclick="closeLightbox(null)" aria-label="Close">✕</button>
+      <button class="lightbox-btn-prev" onclick="changeLightboxImage(-1)" aria-label="Previous">‹</button>
+      <img id="lightboxImg" class="lightbox-img-render" src="" alt="Photo Preview">
+      <button class="lightbox-btn-next" onclick="changeLightboxImage(1)" aria-label="Next">›</button>
+      <div id="lightboxCaption" class="lightbox-caption-title"></div>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div id="videoModal" onclick="closeVideoModal(event)">
+    <div class="video-modal-container" onclick="event.stopPropagation()">
+      <div class="video-modal-header">
+        <span class="video-modal-title" id="videoModalTitle">Video Memory</span>
+        <button class="video-modal-close" onclick="closeVideoModal(null)" aria-label="Close Video">✕</button>
+      </div>
+      <div class="video-modal-player-wrap">
+        <video id="videoModalPlayer" class="video-modal-player" controls playsinline preload="metadata">
+          <source src="" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VANILLA JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. Intro Screen & Background Music Controls
+       --------------------------------------------------------- */
+    const introOverlay = document.getElementById('introOverlay');
+    const bgMusic = document.getElementById('bgMusicAudio');
+    const playToggleBtn = document.getElementById('musicPlayToggle');
+    const playBtnIcon = document.getElementById('musicBtnIcon');
+    const soundEq = document.getElementById('soundEq');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const muteToggleBtn = document.getElementById('muteToggleBtn');
+    const musicProgressBar = document.getElementById('musicProgressBar');
+    const musicWidget = document.getElementById('musicPlayerWidget');
+    const musicCollapseBtn = document.getElementById('musicCollapseBtn');
+    let isPlaying = false;
+
+    function enterSite(targetSelector) {
+      introOverlay.classList.add('fade-out');
+      playAudio();
+      setTimeout(showGreetingToast, 900);
+      if (targetSelector) {
+        const target = document.querySelector(targetSelector);
+        if (target) {
+          setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 250);
+        }
+      }
+    }
+
+    function playAudio() {
+      bgMusic.volume = volumeSlider.value;
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          playBtnIcon.textContent = '❚❚';
+          soundEq.classList.add('playing');
+        }).catch(() => {});
+      }
+    }
+
+    function pauseAudio() {
+      bgMusic.pause();
+      isPlaying = false;
+      playBtnIcon.textContent = '▶';
+      soundEq.classList.remove('playing');
+    }
+
+    playToggleBtn.addEventListener('click', () => {
+      if (isPlaying) pauseAudio();
+      else playAudio();
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      bgMusic.volume = e.target.value;
+      muteToggleBtn.textContent = Number(bgMusic.volume) === 0 ? '🔇' : '🔊';
+    });
+
+    muteToggleBtn.addEventListener('click', () => {
+      bgMusic.muted = !bgMusic.muted;
+      muteToggleBtn.textContent = bgMusic.muted ? '🔇' : '🔊';
+    });
+
+    bgMusic.addEventListener('timeupdate', () => {
+      if (bgMusic.duration) {
+        const pct = (bgMusic.currentTime / bgMusic.duration) * 100;
+        musicProgressBar.style.width = `${pct}%`;
+      }
+    });
+
+    musicCollapseBtn.addEventListener('click', () => {
+      musicWidget.classList.toggle('minimized');
+      musicCollapseBtn.textContent = musicWidget.classList.contains('minimized') ? '▸' : '▾';
+    });
+
+    /* ---------------------------------------------------------
+       2. Live Date & Time Clock (Preserved & Enhanced!)
+       --------------------------------------------------------- */
+    function updateLiveDateTime() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const secs = String(now.getSeconds()).padStart(2, '0');
+      const timeString = `${hrs}:${mins}:${secs}`;
+
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const dateString = `${days[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      const clockEl = document.getElementById('liveClock');
+      const dateEl = document.getElementById('liveDate');
+      const introEl = document.getElementById('introDateTime');
+
+      if (clockEl) clockEl.textContent = timeString;
+      if (dateEl) dateEl.textContent = dateString;
+      if (introEl) introEl.textContent = `${dateString} • ${timeString}`;
+    }
+    setInterval(updateLiveDateTime, 1000);
+    updateLiveDateTime();
+
+    /* ---------------------------------------------------------
+       3. Scroll Progress, Back to Top & Active Nav Pill
+       --------------------------------------------------------- */
+    const progressBar = document.getElementById('scrollProgress');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      progressBar.style.width = `${scrolled}%`;
+
+      if (winScroll > 400) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+
+      let currentSection = '';
+      sections.forEach((sec) => {
+        const secTop = sec.offsetTop - 130;
+        if (winScroll >= secTop) {
+          currentSection = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileDrawer').classList.toggle('active');
+    }
+
+    /* ---------------------------------------------------------
+       4. Scroll Reveal Animation (Intersection Observer)
+       --------------------------------------------------------- */
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.02 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    /* ---------------------------------------------------------
+       5. Personal Greeting Toast
+       --------------------------------------------------------- */
+    function showGreetingToast() {
+      const toast = document.getElementById('greetingToast');
+      toast.classList.add('show');
+      setTimeout(closeToast, 6500);
+    }
+    function closeToast() {
+      document.getElementById('greetingToast').classList.remove('show');
+    }
+
+    /* =========================================================================
+       6. LIFE JOURNEY MEDIA CONFIGURATION (EASILY EDITABLE IN NOTEPAD)
+       2 Chapters: Secondary School Journey & UiTM Journey
+       ========================================================================= */
+    const journeyChapters = [
+      {
+        id: "secondary-school",
+        number: "01",
+        tag: "Secondary School",
+        title: "Secondary School Journey",
+        institution: "SMK Muara Tuang",
+        period: "2019 – 2023",
+        status: "Secondary School",
+        cover: "images/sekolah menengah journey/cover.jpg",
+        story: "My secondary school years at SMK Muara Tuang were a vital phase in building my confidence, leadership, and resilience. Serving as Class Monitor, School Prefect, and a Peer Support Member (PRS) taught me to lead with empathy, solve problems calmly, and support my peers. The memories made with my classmates here remain among the best chapters of my life.",
+        quote: "“Leadership isn't about being in charge. It's about taking care of those in your charge.”",
+        achievements: [
+          "Class Monitor",
+          "School Prefect",
+          "Peer Support Member (PRS)",
+          "Active Sports & Class Leadership"
+        ],
+        photos: [
+          { src: "images/sekolah menengah journey/gambar-ketua-kelas.jpg", caption: "Vinson serving as Class Monitor at SMK Muara Tuang" },
+          { src: "images/sekolah menengah journey/gambar-kelas-ramai.jpg", caption: "Memories with classmates and teachers" },
+          { src: "images/sekolah menengah journey/gambar-kelas.jpg", caption: "Classroom atmosphere and study sessions" },
+          { src: "images/sekolah menengah journey/gambar-vinson-santai.jpg", caption: "Casual hangout after school hours" }
+        ],
+        videos: [
+          { src: "videos/sekolah menengah journey/video-vinson-present.mp4", title: "Vinson's Classroom Presentation", desc: "Academic presentation session at SMK Muara Tuang" },
+          { src: "videos/sekolah menengah journey/video-kelas.mp4", title: "Classroom Vibes & Friends", desc: "Cheerful moments with friends at SMK Muara Tuang" },
+          { src: "videos/sekolah menengah journey/old-but-gold.mp4", title: "Old But Gold Memories", desc: "Unforgettable secondary school days" }
+        ]
+      },
+      {
+        id: "uitm",
+        number: "02",
+        tag: "UiTM Journey",
+        title: "UiTM Journey",
+        institution: "Universiti Teknologi MARA (UiTM), Kota Samarahan",
+        period: "2024 – Present",
+        status: "Diploma in Information Management",
+        cover: "images/uitm journey/cover.jpg",
+        story: "Stepping into UiTM Kota Samarahan opened a new chapter of independence, personal growth, and campus friendships. Pursuing my Diploma in Information Management has strengthened my passion for information technology and organizational management. Getting involved in INFORMS and serving as a Logistics Committee Member helped sharpen my teamwork and resilience.",
+        quote: "“Knowledge empowers, but experience transforms who you become.”",
+        achievements: [
+          "Diploma in Information Management",
+          "INFORMS Active Member",
+          "Logistics Committee Member",
+          "Campus Events & Presentations"
+        ],
+        photos: [
+          { src: "images/uitm journey/cover.jpg", caption: "Academic routine at UiTM Kota Samarahan" },
+          { src: "images/uitm journey/gambar-uitm-ashley.jpg", caption: "University journey memories with Ashley" },
+          { src: "images/uitm journey/gambar-uitm-rakam.jpg", caption: "Lecture sessions and assignment recordings" },
+          { src: "images/uitm journey/gambar-uitm-goofy-squad.jpg", caption: "Goofy Squad and campus friendships at UiTM" }
+        ],
+        videos: [
+          { src: "videos/uitm journey/video-vinson-universiti-era.mp4", title: "Vinson University Era Highlight", desc: "Student life highlights at UiTM Kota Samarahan" },
+          { src: "videos/uitm journey/vinson-universiti-era-real.mp4", title: "Real Campus Life Vibes", desc: "Daily life as a Diploma in Information Management student" },
+          { src: "videos/uitm journey/universiti-era-buffet.mp4", title: "All You Can Eat Feast", desc: "A lively dinner outing with friends" },
+          { src: "videos/uitm journey/universiti-era-kolej-dance.mp4", title: "College Dance & Fun Moments", desc: "Fun activities and laughter at the residential college" },
+          { src: "videos/uitm journey/universiti-era-kolej.mp4", title: "Life at Residential College", desc: "Everyday life at UiTM residential college" },
+          { src: "videos/uitm journey/goofy-universiti-era.mp4", title: "Goofy Uni Squad", desc: "Spontaneous humor and fun moments with friends" },
+          { src: "videos/uitm journey/goofy-era-museum-sarawak.mp4", title: "Borneo Cultures Museum Trip", desc: "Visit and exploration at the Sarawak Museum" },
+          { src: "videos/uitm journey/vinson-incar.mp4", title: "Car Ride & Roadtrip", desc: "Cruising and hanging out with university friends" }
+        ]
+      }
+    ];
+
+    let currentChapterIndex = 0;
+    let activeChapterPhotos = [];
+    let activeChapterVideos = [];
+    let currentLightboxIdx = 0;
+    let resumeMusicAfterVideo = false;
+
+    function initJourneyTimeline() {
+      const navContainer = document.getElementById('journeyTabsNav');
+      if (!navContainer) return;
+
+      navContainer.innerHTML = '';
+      journeyChapters.forEach((chapter, idx) => {
+        const photoCount = chapter.photos ? chapter.photos.length : 0;
+        const videoCount = chapter.videos ? chapter.videos.length : 0;
+
+        const card = document.createElement('div');
+        card.className = `chapter-nav-card ${idx === currentChapterIndex ? 'active' : ''}`;
+        card.onclick = () => selectChapter(idx, true);
+        card.innerHTML = `
+          <div>
+            <div class="chapter-nav-cover-wrap">
+              <img src="${chapter.cover}" alt="${chapter.title}" class="chapter-nav-cover" onerror="this.onerror=null; this.src='images/profile.jpg';">
+              <span class="chapter-nav-badge">${chapter.period}</span>
+            </div>
+            <span class="chapter-nav-num">Chapter ${chapter.number}</span>
+            <h4 class="chapter-nav-title">${chapter.title}</h4>
+            <p class="chapter-nav-inst">${chapter.institution}</p>
+          </div>
+          <div class="chapter-nav-counts">
+            <span class="chapter-nav-pill">📸 ${photoCount} Photos</span>
+            <span class="chapter-nav-pill">🎬 ${videoCount} Videos</span>
+          </div>
+        `;
+        navContainer.appendChild(card);
+      });
+
+      selectChapter(currentChapterIndex, false);
+    }
+
+    function selectChapter(index, scrollIntoView = false) {
+      currentChapterIndex = index;
+      const chapter = journeyChapters[index];
+      activeChapterPhotos = chapter.photos || [];
+      activeChapterVideos = chapter.videos || [];
+
+      const progressFill = document.getElementById('journeyProgressFill');
+      if (progressFill) {
+        progressFill.style.width = `${((index + 1) / journeyChapters.length) * 100}%`;
+      }
+
+      document.querySelectorAll('.chapter-nav-card').forEach((card, i) => {
+        card.classList.toggle('active', i === index);
+      });
+
+      const panel = document.getElementById('chapterExpandedPanel');
+      if (!panel) return;
+
+      const photoCount = chapter.photos ? chapter.photos.length : 0;
+      const videoCount = chapter.videos ? chapter.videos.length : 0;
+
+      const achievementsHTML = chapter.achievements && chapter.achievements.length > 0
+        ? `<div class="chapter-achieve-wrap">${chapter.achievements.map(a => `<span class="chapter-achieve-pill">${a}</span>`).join('')}</div>`
+        : '';
+
+      const photosHTML = photoCount > 0 ? `
+        <div class="chapter-media-subheading">Photos (${photoCount})</div>
+        <div class="chapter-photos-grid">
+          ${chapter.photos.map((p, pIdx) => `
+            <div class="chapter-photo-card" onclick="openChapterLightbox(${pIdx})">
+              <img src="${p.src}" alt="${p.caption}" loading="lazy" onerror="this.onerror=null; this.src='images/profile.jpg';">
+              <div class="chapter-photo-overlay">
+                <div class="chapter-photo-caption">
+                  <span>${p.caption}</span>
+                  <span class="chapter-photo-zoom">View</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const videosHTML = videoCount > 0 ? `
+        <div class="chapter-media-subheading">Videos (${videoCount})</div>
+        <div class="chapter-videos-grid">
+          ${chapter.videos.map((v, vIdx) => `
+            <div class="chapter-video-card" onclick="openChapterVideo(${vIdx})">
+              <div class="chapter-video-thumb-wrap">
+                <video class="chapter-video-preview" preload="metadata" muted playsinline>
+                  <source src="${v.src}#t=1.5" type="video/mp4">
+                </video>
+                <div class="video-play-circle">▶</div>
+                <span class="video-tag-badge">VIDEO</span>
+              </div>
+              <div class="chapter-video-info">
+                <h4 class="chapter-video-title">${v.title}</h4>
+                <p class="chapter-video-desc">${v.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const nextIndex = (index + 1) % journeyChapters.length;
+      const nextChapter = journeyChapters[nextIndex];
+      const nextBtnText = nextIndex === 0
+        ? `Back to ${nextChapter.title} →`
+        : `Continue to ${nextChapter.title} →`;
+
+      panel.innerHTML = `
+        <div class="chapter-expanded-header">
+          <div class="chapter-header-main">
+            <span class="section-kicker">Chapter ${chapter.number}</span>
+            <h3>${chapter.title}</h3>
+            <span class="chapter-header-inst">${chapter.institution}</span>
+            <span class="chapter-header-meta">${chapter.period} • ${chapter.status}</span>
+          </div>
+          <div class="chapter-media-counter-badge">
+            <span>📸 ${photoCount} Photos</span>
+            <span>•</span>
+            <span>🎬 ${videoCount} Videos</span>
+          </div>
+        </div>
+
+        <div class="chapter-story-box">
+          <p class="chapter-story-text">${chapter.story}</p>
+          ${chapter.quote ? `<p class="chapter-story-quote">${chapter.quote}</p>` : ''}
+          ${achievementsHTML}
+        </div>
+
+        ${photosHTML}
+        ${videosHTML}
+
+        <div class="chapter-footer-nav">
+          <button class="btn-ice" onclick="selectChapter(${nextIndex}, true)">
+            ${nextBtnText}
+          </button>
+        </div>
+      `;
+
+      if (scrollIntoView) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    /* ---------------------------------------------------------
+       7. Photo Lightbox & Video Modal
+       --------------------------------------------------------- */
+    function openChapterLightbox(photoIndex) {
+      if (!activeChapterPhotos || activeChapterPhotos.length === 0) return;
+      currentLightboxIdx = photoIndex;
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+
+      const photo = activeChapterPhotos[currentLightboxIdx];
+      img.src = photo.src;
+      img.onerror = () => { img.src = 'images/profile.jpg'; };
+      caption.textContent = photo.caption;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function changeLightboxImage(direction) {
+      if (!activeChapterPhotos || activeChapterPhotos.length === 0) return;
+      currentLightboxIdx = (currentLightboxIdx + direction + activeChapterPhotos.length) % activeChapterPhotos.length;
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+      const photo = activeChapterPhotos[currentLightboxIdx];
+      img.src = photo.src;
+      img.onerror = () => { img.src = 'images/profile.jpg'; };
+      caption.textContent = photo.caption;
+    }
+
+    function openChapterVideo(videoIndex) {
+      if (!activeChapterVideos || !activeChapterVideos[videoIndex]) return;
+      const video = activeChapterVideos[videoIndex];
+      openVideoModal(video.src, video.title);
+    }
+
+    function openVideoModal(videoSrc, title) {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoModalPlayer');
+      const titleElem = document.getElementById('videoModalTitle');
+
+      if (isPlaying) {
+        resumeMusicAfterVideo = true;
+        pauseAudio();
+      } else {
+        resumeMusicAfterVideo = false;
+      }
+
+      titleElem.textContent = title || 'Video Memory';
+      player.src = videoSrc;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      player.play().catch(() => {});
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoModalPlayer');
+      if (player) {
+        player.pause();
+        player.currentTime = 0;
+        player.removeAttribute('src');
+        player.load();
+      }
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+
+      if (resumeMusicAfterVideo) {
+        resumeMusicAfterVideo = false;
+        playAudio();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeVideoModal();
+      }
+      const lightboxModal = document.getElementById('lightboxModal');
+      if (lightboxModal && lightboxModal.classList.contains('active')) {
+        if (e.key === 'ArrowRight') changeLightboxImage(1);
+        if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initJourneyTimeline);
+    } else {
+      initJourneyTimeline();
+    }
+  </script>
+</body>
+</html>
